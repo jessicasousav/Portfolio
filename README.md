@@ -1,18 +1,25 @@
-# Portfolio — Jéssica Vieira
+# Portfólio V2
 
-Next.js (App Router) + plain CSS. Static export, ready for GitHub Pages.
+[![NPM](https://img.shields.io/npm/l/react)](https://github.com/jessicasousav/Portfolio/blob/main/LICENSE)
 
-## Run locally
-    npm install
-    npm run dev
+# Sobre
 
-## Before you deploy
-- Add your illustration as `public/hero.png` (transparent PNG works best).
-- Add project screenshots in `public/projects/` and update `lib/content.js`.
-- Edit texts, links, experience and contact info in `lib/content.js`.
+- Acesse: https://jessicasousav.github.io/Portfolio/
 
-## Deploy to GitHub Pages
-1. Push to a GitHub repo on the `main` branch.
-2. Repo → Settings → Pages → Source: **GitHub Actions**.
-3. Every push to `main` builds and publishes the site (see `.github/workflows/deploy.yml`).
-If the repo is named `<username>.github.io`, remove the `NEXT_PUBLIC_BASE_PATH` line from the workflow.
+Neste portfólio, você poderá encontrar as informações sobre a Desenvolvedora Full Stack [Jéssica de Sousa Vieira](https://linkedin.com/in/jessica-sousa-vieira), a qual está em seu 2º semestre da faculdade de ADS.
+
+# Tecnologias utilizadas
+
+Para este portfólio foram utilizados conhecimentos em:
+
+## Front-end
+
+- HTML5
+- CSS3
+- JavaScript
+
+## Autor
+
+Jéssica de Sousa Vieira
+
+https://linkedin.com/in/jessica-sousa-vieira
