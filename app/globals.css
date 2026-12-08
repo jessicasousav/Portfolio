@@ -85,11 +85,26 @@ h1, h2, h3 { font-family: var(--font-head), sans-serif; line-height: 1.05; }
 }
 
 .wrap {
-  max-width: 1500px;
+  max-width: 1850px;
   margin: 0;                                  /* antes era "0 auto" */
   padding: 0 clamp(24px, 5vw, 80px) 0 var(--content-left);
 }
 .section { padding: clamp(96px, 14vw, 190px) 0 40px; }
+
+/* About: centralizado na tela, fora do alinhamento à esquerda das outras seções */
+.about {
+  min-height: auto;
+  display: flex; align-items: center; justify-content: center;
+  padding: 90px 24px 0px 24px;
+}
+.about .wrap {
+  margin: 0 auto;
+  max-width: 800px;
+  padding: 0;
+  text-align: center;
+}
+.about .body { margin-left: auto; margin-right: auto; }
+
 .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; }
 h2 { font-size: clamp(44px, 6vw, 72px); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 28px; }
 .body { max-width: 760px; margin-bottom: 20px; }
@@ -138,8 +153,13 @@ h2 { font-size: clamp(44px, 6vw, 72px); font-weight: 600; letter-spacing: -0.02e
 .lead { max-width: 440px; font-size: 13px; }
 .actions { display: flex; align-items: center; gap: 36px; margin-top: 28px; }
 .link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
-.scroll { position: absolute; bottom: 28px; left: var(--content-left); font-size: 11px; color: var(--muted); }
-
+.scroll {
+  position: absolute; bottom: 28px; left: var(--content-left);
+  display: flex; align-items: center; gap: 10px;
+  font-size: 11px; color: var(--muted);
+  transition: color 0.2s;
+}
+.scroll:hover { color: var(--accent); }
 .footer {
   display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   margin: 60px 0 0; padding: 28px clamp(24px, 5vw, 80px) 28px var(--content-left);

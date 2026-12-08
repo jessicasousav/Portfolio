@@ -8,6 +8,8 @@ import Skills from "../components/Skills";
 import useActiveSection from "../lib/useActiveSection";
 import { SECTIONS, content, experience, education, projects, contact } from "../lib/content";
 
+import { TbMouse } from "react-icons/tb";
+
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export default function Home() {
@@ -64,16 +66,19 @@ export default function Home() {
               <a href="#contact" className="link">{t.hero.touch} <FiArrowRight /></a>
             </div>
           </div>
-          <span className="scroll">{t.hero.scroll}</span>
+          <a href="#about" className="scroll">
+            <TbMouse size={20} />
+            {t.hero.scroll}
+          </a>
         </section>
 
         {/* ABOUT */}
-        <section id="about" className="section">
+        <section id="about" className="section about">
           <div className="wrap">
             <h2>{t.about.title[0]} <span className="accent">{t.about.title[1]}</span></h2>
             <p className="body">{t.about.p1}</p>
             <p className="body">{t.about.p2}</p>
-            <a href="#about" className="pill small">{t.about.more} <FiArrowRight /></a>
+            <a href="#experience" className="pill small">{t.about.more} <FiArrowRight /></a>
           </div>
         </section>
 
