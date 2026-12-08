@@ -83,7 +83,7 @@ export default function Home() {
             <div>
               <h2>{t.projects.title[0]}<br /><span className="accent">{t.projects.title[1]}</span></h2>
               <p className="body">{t.projects.text}</p>
-              <a href="https://github.com/" target="_blank" rel="noreferrer" className="pill small">
+              <a href="https://github.com/jessicasousav" target="_blank" rel="noreferrer" className="pill small">
                 {t.projects.all} <FiArrowRight />
               </a>
             </div>
