@@ -36,7 +36,24 @@ export default function Home() {
       <main>
         {/* HERO */}
         <section id="home" className="hero">
-          <img className="hero-img" src={`${base}/hero.png`} alt="Illustration of Jéssica Vieira" />
+          {/*<img className="hero-img" src={`${base}/hero.png`} alt="Illustration of Jéssica Vieira" /> */}
+
+          <video
+            className="hero-img"
+            src={`${base}/hero.mp4`}
+            poster={`${base}/hero-poster.png`}
+            autoPlay
+            muted
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            disableRemotePlayback
+            controlsList="nodownload noplaybackrate noremoteplayback"
+            tabIndex={-1}
+            aria-label="Animated illustration of Jéssica Vieira"
+            onContextMenu={(e) => e.preventDefault()}
+          />
+
           <div className="wrap hero-text">
             <p className="hi">{t.hero.hi}</p>
             <h1>Jéssica <span className="accent">Vieira</span></h1>

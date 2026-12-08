@@ -77,7 +77,18 @@ h1, h2, h3 { font-family: var(--font-head), sans-serif; line-height: 1.05; }
 }
 
 /* ---------- Layout ---------- */
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px 0 clamp(72px, 9vw, 140px); }
+:root {
+  --content-left: clamp(80px, 8vw, 500px);   /* distância da borda esquerda da tela */
+  --hero-right: clamp(40px, 8vw, 80px);   /* distância da borda direita da tela */
+  --hero-h: 90vh;       /* altura do vídeo (antes 75vh) */
+  --hero-max-w: 75vw;   /* largura máxima (antes 62vw) */
+}
+
+.wrap {
+  max-width: 1500px;
+  margin: 0;                                  /* antes era "0 auto" */
+  padding: 0 clamp(24px, 5vw, 80px) 0 var(--content-left);
+}
 .section { padding: clamp(96px, 14vw, 190px) 0 40px; }
 .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; }
 h2 { font-size: clamp(44px, 6vw, 72px); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 28px; }
@@ -93,11 +104,33 @@ h2 { font-size: clamp(44px, 6vw, 72px); font-weight: 600; letter-spacing: -0.02e
 
 /* ---------- Hero ---------- */
 .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding-top: 72px; overflow: hidden; }
+
+/* Tema claro: esmaecido retangular nos 4 lados (como estava) */
 .hero-img {
-  position: absolute; right: 0; top: 72px; height: 75vh; max-width: 62vw; object-fit: cover; object-position: top;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 25%);
-  mask-image: linear-gradient(to right, transparent, #000 25%);
+  position: absolute; right: var(--hero-right); top: 72px;
+  height: var(--hero-h); max-width: var(--hero-max-w);
+  object-fit: cover; object-position: top;
+  pointer-events: none;
+  user-select: none;
+
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 25%, #000 85%, transparent),
+    linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 25%, #000 85%, transparent),
+    linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
 }
+
+/* Tema escuro: esmaecido oval */
+[data-theme="dark"] .hero-img {
+  -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 62%, transparent 100%);
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+
 .hero-text { position: relative; z-index: 2; width: 100%; }
 .hi { font-size: 14px; }
 .hero h1 { font-size: clamp(56px, 8.5vw, 112px); font-weight: 600; letter-spacing: -0.03em; }
@@ -105,8 +138,13 @@ h2 { font-size: clamp(44px, 6vw, 72px); font-weight: 600; letter-spacing: -0.02e
 .lead { max-width: 440px; font-size: 13px; }
 .actions { display: flex; align-items: center; gap: 36px; margin-top: 28px; }
 .link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
-.scroll { position: absolute; bottom: 28px; left: clamp(72px, 9vw, 140px); font-size: 11px; color: var(--muted); }
+.scroll { position: absolute; bottom: 28px; left: var(--content-left); font-size: 11px; color: var(--muted); }
 
+.footer {
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin: 60px 0 0; padding: 28px clamp(24px, 5vw, 80px) 28px var(--content-left);
+  border-top: 1px solid var(--line); font-size: 11px; color: var(--muted);
+}
 /* ---------- Glass cards ---------- */
 .glass {
   background: var(--glass); border: 1px solid var(--glass-border);
@@ -168,13 +206,10 @@ h2 { font-size: clamp(44px, 6vw, 72px); font-weight: 600; letter-spacing: -0.02e
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
+  :root { --side-x: 20px; --content-left: 56px; --hero-right: 0px; --hero-h: 60vh; --hero-max-w: 100vw; }
   .split { grid-template-columns: 1fr; }
   .nav { display: none; }
   .hero-img { opacity: 0.5; max-width: 100%; }
-  :root { --side-x: 20px; }
-  .wrap { padding-left: 56px; }
-  .scroll { left: 56px; }
-  .footer { padding-left: 56px; }
 }
 @media (max-width: 560px) {
   .skill-grid { grid-template-columns: repeat(3, 1fr); }
