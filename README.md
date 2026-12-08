@@ -27,32 +27,6 @@ Personal portfolio of **Jéssica Vieira**, software developer. Built with **[Nex
 - Google Fonts via `next/font` (Outfit and Space Mono)
 - GitHub Actions + GitHub Pages for deployment
 
-## Getting started
-
-Requirements: **Node.js 18.18 or newer**.
-
-```bash
-# clone the repository
-git clone https://github.com/your-username/your-repo.git
-cd your-repo
-
-# install dependencies
-npm install
-
-# start the dev server
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-### Production build
-
-```bash
-npm run build
-```
-
-The static site is generated in the `out/` folder.
-
 ## Project structure
 
 ```
