@@ -8,6 +8,8 @@
   --glass-border: rgba(255, 255, 255, 0.55);
   --shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
   --side-x: 48px;
+  --font-head: "League Spartan Variable", sans-serif;
+  --font-body: "Lilex Variable", monospace;
 }
 [data-theme="dark"] {
   --bg: #141414;

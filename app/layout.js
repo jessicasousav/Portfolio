@@ -1,8 +1,6 @@
-import { Outfit, Space_Mono } from "next/font/google";
+import "@fontsource-variable/league-spartan";
+import "@fontsource-variable/lilex";
 import "./globals.css";
-
-const head = Outfit({ subsets: ["latin"], variable: "--font-head", weight: ["300", "400", "500", "600", "700"] });
-const body = Space_Mono({ subsets: ["latin"], variable: "--font-body", weight: ["400", "700"] });
 
 export const metadata = {
   title: "Jéssica Vieira | Software Developer",
@@ -11,7 +9,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="light" className={`${head.variable} ${body.variable}`}>
+    <html lang="en" data-theme="light">
       <body>{children}</body>
     </html>
   );
