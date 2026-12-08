@@ -76,23 +76,6 @@ The static site is generated in the `out/` folder.
     └── deploy.yml         # GitHub Pages deployment
 ```
 
-## Customizing
-
-- **Texts, links, experience, projects and contact info:** edit `lib/content.js`.
-- **Colors and spacing:** edit the CSS variables at the top of `app/globals.css`.
-- **Hero video:** replace `public/hero.mp4` (and `public/hero-poster.jpg`).
-- **Skills:** edit the `tech` and `tools` lists in `components/Skills.js`.
-
-## Deployment
-
-The site is published automatically with GitHub Pages every time there is a push to `main`.
-
-1. Go to **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Push to `main` and follow the run in the **Actions** tab.
-
-If the repository is named `<username>.github.io`, remove the `NEXT_PUBLIC_BASE_PATH` line from `.github/workflows/deploy.yml`.
-
 ## Contact
 
 - Email: jessiesousavi@gmail.com
